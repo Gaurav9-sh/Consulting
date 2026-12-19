@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #FFC928;
+  --color-primary-hover: #F5B900;
+  --color-primary-light: #FFF7D9;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #FAFAF7;
+  --color-ink: #171717;
+  --color-ink-muted: #666666;
+  --color-border-light: #EAEAEA;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #171717;
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.dark body {
+  background-color: #0F0F0F;
+  color: #F5F5F4;
+}
+
+/* Admin portal dark-mode surface & form adaptation */
+html.dark .admin-root .bg-white {
+  background-color: #181818;
+}
+html.dark .admin-root .bg-\[\#FAFAF7\] {
+  background-color: #141414;
+}
+html.dark .admin-root .bg-\[\#FFF7D9\] {
+  background-color: rgba(255, 201, 40, 0.16);
+}
+html.dark .admin-root .border-\[\#EAEAEA\] {
+  border-color: #2A2A2A;
+}
+html.dark .admin-root .divide-\[\#EAEAEA\] > :not(:last-child) {
+  border-color: #2A2A2A;
+}
+html.dark .admin-root .text-\[\#171717\]:not(.bg-\[\#FFC928\]) {
+  color: #F5F5F4;
+}
+html.dark .admin-root .bg-\[\#FFC928\],
+html.dark .admin-root .bg-\[\#FFC928\] * {
+  color: #171717;
+}
+html.dark .admin-root .text-\[\#666666\],
+html.dark .admin-root .text-\[\#444444\] {
+  color: #A3A3A3;
+}
+html.dark .admin-root input:not([type="checkbox"]),
+html.dark .admin-root select,
+html.dark .admin-root textarea {
+  background-color: #121212;
+  color: #F5F5F4;
+  border-color: #2E2E2E;
+}
+html.dark .admin-root input::placeholder,
+html.dark .admin-root textarea::placeholder {
+  color: #737373;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
